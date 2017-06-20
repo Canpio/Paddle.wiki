@@ -85,7 +85,7 @@ struct Reference {
 };
 ```
 
-### `PlacedPointer<T> ptr`
+#### `PlacedPointer<T> ptr`
 `PlacedPointer<T>`存在的目的是为内存和显存上的数据提供统一的访问方式。其内部封装了一个`Place`对象和一个`T*`指针，并提供了`get()`和`put()`函数：
 
 ```cpp
@@ -108,7 +108,7 @@ struct PlacedPointer {
 
 `PlacedGetter<T>`和`PlacedPutter<T>`均继承自`boost::static_visitor<T>`，其内部根据`Place`选择不同的访问方式。如果是`CpuPlace`，则直接访问内存；如果是`GpuPlace`，则进行内存和显存之间的拷贝，并访问内存中的对应位置。
 
-### `std::shared_ptr<Allocation> alloc`
+#### `std::shared_ptr<Allocation> alloc`
 
 `alloc`表示上文的`ptr`所指向的数据所属的`Allocation`。关于它和`ptr`的关系的更多信息将在后面的`Array`中有所体现。
 
