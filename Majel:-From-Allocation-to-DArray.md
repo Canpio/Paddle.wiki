@@ -1,5 +1,5 @@
 ## Allocation
-`Allocation`在Majel中是对一块内存（或者显存）空间的表示，其基本定义为：
+`Allocation`在Majel中是对一块内存空间的表示，其基本定义为：
 
 ```cpp
 class Allocation {
@@ -32,7 +32,7 @@ private:
 };
 ```
 
-`Allocation`本身也负责了内存（显存）的申请和释放工作，上面的定义中前三个构造函数都会去申请内存（显存）。成员变量`owned_`用来记录这块这块内存是否由`Allocation`本身申请，如果为true，则在`Allocation`析构的时候会销毁对应的内存。
+`Allocation`本身也负责了内存的申请和释放工作，上面的定义中前三个构造函数都会去申请内存。成员变量`owned_`用来记录这块这块内存是否由`Allocation`本身申请，如果为true，则在`Allocation`析构的时候会销毁对应的内存。
 
 ## Buffer
 
@@ -86,6 +86,7 @@ struct Reference {
 ```
 
 #### `PlacedPointer<T> ptr`
+
 `PlacedPointer<T>`存在的目的是为内存和显存上的数据提供统一的访问方式。其内部封装了一个`Place`对象和一个`T*`指针，并提供了`get()`和`put()`函数：
 
 ```cpp
@@ -168,7 +169,7 @@ bool operator==(const Reference<T>& other) const {
 }
 ```
 
-可以看到=和==的重载函数本质上都是在对成员变量`ptr`进行操作。
+可以看到=和==的重载函数本质上都是在通过成员变量`ptr`进行操作。
 
 定义了上面这些转换方法和算符重载后，`Reference<T>`对象就可以像C++中原生的引用那样使用，直接用=和T类型的变量进行相互赋值。
 
@@ -216,7 +217,7 @@ T operator[](const Dim<D>& idx) const {
 }
 ```
 
-返回array中某一下标位置上的元素引用或者值。返回过程范围三步：
+返回array中某一下标位置上的元素引用或者值。返回过程分为三步：
 
 1. 根据下标计算出指针偏移量。
 2. 用偏移后的指针和`Place`构建`PalcedPointer`，再用这个`PlacedPointer`和`Buffer::allocation_`构建元素的`Reference`。
@@ -252,7 +253,7 @@ void set(Array<T, D>& arr, const Dim<D>& idx, const T& value) {
 
 **2、改变Array的形状**
 
-改变`Array`的形状并不会改变元素的个数，也不涉及到内存的重新分配，因此要求改变前后各维度值连乘的结果一致。
+改变`Array`的形状并不会改变元素的个数，也不涉及到内存的重新分配，因此要求改变前后各维度值相乘的结果一致。
 
 ```cpp
 template<typename T, int OldD, int NewD>
