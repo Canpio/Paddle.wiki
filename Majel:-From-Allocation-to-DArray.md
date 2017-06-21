@@ -613,3 +613,9 @@ boost::apply_visitor(array_visitor, darray);
 Majel的`DDim`和`Dim`之间同样使用了这样的技巧。如果将`Dim`和`Array`这类对象称为“静态对象”、将`DDim`和`DArray`这类称为“动态对象”、将访问和操作静态对象的visitor称为“静态visitor”，那么我们可以得出如下结论：
 
 **在Majel风格的代码实现中，我们可以直接写出`boost::apply_visitor(静态visitor, 动态对象)`这样的代码，静态visitor会自动向动态对象内部传递，并最终作用于其中封装的静态对象。**
+
+### 关于如何将其引入Paddle的一些思考
+
+1. `Buffer`作为`Array`的基类，其实可以认为就是`Array`中的一部分。在目前看来，除了`Array`以外`Buffer`没有其他对我们有用的子类。那么是否意味着`Buffer`可以直接合并入`Array`？
+2. `Place`需要成为`Array`的一个模板参数，同时它也是`Allocation`的一个成员变量，而`Alocation`被`Buffer`的一个成员变量指针所指向，这意味着`Buffer`和`Allocation`也都需要带上`Place`模板参数。
+3. `DArray`是否可以取代`Blob`的概念？
