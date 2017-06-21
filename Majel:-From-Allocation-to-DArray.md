@@ -619,3 +619,4 @@ Majel的`DDim`和`Dim`之间同样使用了这样的技巧。如果将`Dim`和`A
 1. `Buffer`作为`Array`的基类，其实可以认为就是`Array`中的一部分。在目前看来，除了`Array`以外`Buffer`没有其他对我们有用的子类。那么是否意味着`Buffer`可以直接合并入`Array`？
 2. `Place`需要成为`Array`的一个模板参数，同时它也是`Allocation`的一个成员变量，而`Alocation`被`Buffer`的一个成员变量指针所指向，这意味着`Buffer`和`Allocation`也都需要带上`Place`模板参数。
 3. `DArray`是否完全承担了作为tensor的`Blob`的概念？如果没有，还缺少什么？
+4. op操作如何与Array结合起来？op通过什么方法读写`DArray`？Array又如何与Eigen结合？
